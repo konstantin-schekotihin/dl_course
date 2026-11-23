@@ -510,6 +510,7 @@ class DeepOptimizationPlotter(BasePlotter):
         trace_w: Any,
         trace_E: Any,
         title: Optional[str] = None,
+        xlim: Optional[Tuple[float, float]] = None,
         ylim: Optional[Tuple[float, float]] = None,
         figsize: Tuple[float, float] = (7.5, 4.0),
         ax: Optional[plt.Axes] = None,
@@ -522,6 +523,8 @@ class DeepOptimizationPlotter(BasePlotter):
         tw, tE = cls.to_numpy(trace_w, ravel=True), cls.to_numpy(trace_E, ravel=True)
         ax_plot.plot(tw, tE, "o-", color="firebrick", ms=5, lw=1.2, label="iterates $w^{(\\tau)}$")
         ax_plot.plot(tw[:1], tE[:1], "s", color="black", ms=7, label="$w^{(0)}$")
+        if xlim is not None:
+            ax_plot.set_xlim(*xlim)
         if ylim is not None:
             ax_plot.set_ylim(*ylim)
         ax_plot.set_title(title or "", fontsize=11.5)
